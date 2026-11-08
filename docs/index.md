@@ -25,9 +25,7 @@ tâche et son temps passé.
 
 ```mermaid
 flowchart LR
-    A["Assistance →<br/>Tickets multiples"] --> B["Un formulaire :<br/>statut, type, catégorie,<br/>titre, description, tâche"]
-    B --> C["Entités cibles<br/>(une ou plusieurs)"]
-    C --> D["Un ticket par entité,<br/>avec sa tâche"]
+    B["Un formulaire :<br/>ticket, tâche,<br/>entités cibles"] --> D["Un ticket par entité,<br/>avec sa tâche"]
     D --> E["Liste cliquable<br/>des tickets créés"]
 ```
 
