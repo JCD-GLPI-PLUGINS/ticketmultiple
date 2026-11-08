@@ -2,6 +2,19 @@
 
 ## 1.1.1 — 2026-11-05
 
+### Republication du 08/11/2026 (même numéro de version)
+
+Copier les fichiers suffit : pas de « Mettre à jour » à lancer.
+
+- **Entités cibles** : seulement celles du profil actif de l'utilisateur. La liste du formulaire n'en proposait
+  pas d'autres, mais une requête modifiée pouvait créer des tickets dans n'importe quelle entité ; elle est
+  maintenant refusée, avant toute création.
+- **Textes accentués** : formulaire, messages d'erreur, résultat, configuration ; colonnes *Entité* et *Titre* de
+  la liste des tickets créés traduites par GLPI.
+- Le lien du plugin (Configuration → Plugins) mène à sa documentation (il était vide).
+- **Documentation** : https://lrydark.github.io/ticketmultiple/ (guides utilisateur, administrateur et développeur).
+- CI : les règles ci-dessus sont vérifiées sur un vrai GLPI (`.github/ci/test_regles.php`).
+
 **Après la mise à jour : cliquer « Mettre à jour » dans Configuration → Plugins.** Aucune migration de base.
 
 - **Statut des tickets créés**, choisi tout en haut du formulaire : **Nouveau** par défaut, parmi les statuts que le

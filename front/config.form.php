@@ -10,7 +10,7 @@ Session::checkRight('config', UPDATE);
 
 if (isset($_POST['update'])) {
    PluginTicketmultipleConfig::updateConfig($_POST);
-   Session::addMessageAfterRedirect(__('Configuration enregistree', 'ticketmultiple'));
+   Session::addMessageAfterRedirect(__('Configuration enregistrée', 'ticketmultiple'));
    Html::back();
 }
 

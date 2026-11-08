@@ -110,16 +110,16 @@ class PluginTicketmultipleConfig extends CommonDBTM
 
       // Mode d'acces
       echo "<div class='mb-3'>";
-      echo "<label class='form-label'>" . __("Mode d'acces", 'ticketmultiple') . "</label>";
+      echo "<label class='form-label'>" . __("Mode d'accès", 'ticketmultiple') . "</label>";
       Dropdown::showFromArray('access_mode', [
-         self::MODE_PROFILE => __('Tous les utilisateurs des profils autorises', 'ticketmultiple'),
+         self::MODE_PROFILE => __('Tous les utilisateurs des profils autorisés', 'ticketmultiple'),
          self::MODE_USERS   => __('Uniquement les utilisateurs choisis', 'ticketmultiple'),
       ], ['value' => $access_mode, 'width' => '100%']);
       echo "</div>";
 
       // Liste des utilisateurs autorises (mode MODE_USERS)
       echo "<div class='mb-3'>";
-      echo "<label class='form-label'>" . __('Utilisateurs autorises (mode "utilisateurs choisis")', 'ticketmultiple') . "</label>";
+      echo "<label class='form-label'>" . __('Utilisateurs autorisés (mode "utilisateurs choisis")', 'ticketmultiple') . "</label>";
       User::dropdown([
          'name'     => 'allowed_users[]',
          'multiple' => true,
@@ -131,9 +131,9 @@ class PluginTicketmultipleConfig extends CommonDBTM
 
       // Recuperation du demandeur : recursif ou non
       echo "<div class='mb-3'>";
-      echo "<label class='form-label'>" . __('Choix du demandeur : utilisateurs des entites parentes (recursif)', 'ticketmultiple') . "</label>";
+      echo "<label class='form-label'>" . __('Choix du demandeur : utilisateurs des entités parentes (récursif)', 'ticketmultiple') . "</label>";
       Dropdown::showYesNo('recursive_users', $recursive);
-      echo "<div class='form-text'>" . __("Non = uniquement les utilisateurs habilites directement sur l'entite. Oui = inclut aussi les habilitations recursives des entites parentes.", 'ticketmultiple') . "</div>";
+      echo "<div class='form-text'>" . __("Non = uniquement les utilisateurs habilités directement sur l'entité. Oui = inclut aussi les habilitations récursives des entités parentes.", 'ticketmultiple') . "</div>";
       echo "</div>";
 
       echo "<div class='text-center'>";
