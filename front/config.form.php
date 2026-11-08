@@ -19,7 +19,7 @@ if (isset($_POST['update'])) {
       Session::checkCSRF($_POST);
    }
    PluginTicketmultipleConfig::updateConfig($_POST);
-   Session::addMessageAfterRedirect(__('Configuration enregistree', 'ticketmultiple'));
+   Session::addMessageAfterRedirect(__('Configuration enregistrée', 'ticketmultiple'));
    Html::back();
 }
 

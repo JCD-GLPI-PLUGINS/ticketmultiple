@@ -67,17 +67,22 @@ if (isset($_POST['create_tickets'])) {
    $entities = array_filter(array_map('intval', $entities), function ($v) {
       return $v >= 0;
    });
+   // Seulement des entités accessibles à l'utilisateur : la liste du formulaire n'en propose pas d'autres, une
+   // requête modifiée ne doit pas créer de ticket ailleurs.
+   if (array_filter($entities, static fn(int $id): bool => !Session::haveAccessToEntity($id)) !== []) {
+      $errors[] = __('Une entité choisie n’est pas accessible avec votre profil', 'ticketmultiple');
+   }
 
    // Tous les champs sont obligatoires (ceux de la tache seulement si elle est ajoutee)
    // Statut : un de ceux que le profil autorise a la creation (depuis "Nouveau"), comme le formulaire de GLPI.
    if (!array_key_exists($status, Ticket::getAllowedStatusArray(Ticket::INCOMING))) {
-      $errors[] = __('Ce statut n\'est pas autorise pour votre profil', 'ticketmultiple');
+      $errors[] = __('Ce statut n\'est pas autorisé pour votre profil', 'ticketmultiple');
    }
    if ($type <= 0) {
       $errors[] = __('Le type est obligatoire', 'ticketmultiple');
    }
    if ($category <= 0) {
-      $errors[] = __('La categorie est obligatoire', 'ticketmultiple');
+      $errors[] = __('La catégorie est obligatoire', 'ticketmultiple');
    }
    if ($name === '') {
       $errors[] = __('Le titre est obligatoire', 'ticketmultiple');
@@ -87,14 +92,14 @@ if (isset($_POST['create_tickets'])) {
    }
    if ($add_task) {
       if ($task === '' || $task === '<p></p>') {
-         $errors[] = __('La description de la tache est obligatoire', 'ticketmultiple');
+         $errors[] = __('La description de la tâche est obligatoire', 'ticketmultiple');
       }
       if ($actiontime <= 0) {
-         $errors[] = __('La duree de la tache est obligatoire', 'ticketmultiple');
+         $errors[] = __('La durée de la tâche est obligatoire', 'ticketmultiple');
       }
    }
    if (empty($entities)) {
-      $errors[] = __('Selectionnez au moins une entite', 'ticketmultiple');
+      $errors[] = __('Sélectionnez au moins une entité', 'ticketmultiple');
    }
 
    if (empty($errors)) {
@@ -129,10 +134,10 @@ if (!empty($created)) {
    echo "<div class='card mb-3' style='max-width:900px;margin:auto;'>";
    echo "<div class='card-body'>";
    echo "<h3 class='mb-3'><i class='fa-solid fa-circle-check text-success me-2'></i>"
-      . sprintf(_n('%d ticket cree', '%d tickets crees', count($created), 'ticketmultiple'), count($created))
+      . sprintf(_n('%d ticket créé', '%d tickets créés', count($created), 'ticketmultiple'), count($created))
       . "</h3>";
    echo "<table class='table table-hover'>";
-   echo "<thead><tr><th>#</th><th>" . __('Entite') . "</th><th>" . __('Titre') . "</th></tr></thead><tbody>";
+   echo "<thead><tr><th>#</th><th>" . __('Entity') . "</th><th>" . __('Title') . "</th></tr></thead><tbody>";
    foreach ($created as $c) {
       $url = Ticket::getFormURLWithID($c['id']);
       echo "<tr>";
@@ -143,7 +148,7 @@ if (!empty($created)) {
    }
    echo "</tbody></table>";
    echo "<a href='" . $self_url . "' class='btn btn-outline-secondary'>"
-      . __('Creer d\'autres tickets', 'ticketmultiple') . "</a>";
+      . __('Créer d\'autres tickets', 'ticketmultiple') . "</a>";
    echo "</div></div>";
 }
 
@@ -154,7 +159,7 @@ echo Html::hidden('plugin_ticketmultiple_csrf_token', ['value' => Session::getNe
 
 echo "<div class='card' style='max-width:900px;margin:auto;'>";
 echo "<div class='card-body'>";
-echo "<h3 class='mb-3'><i class='fa-solid fa-layer-group me-2'></i>" . __('Creer des tickets multiples', 'ticketmultiple') . "</h3>";
+echo "<h3 class='mb-3'><i class='fa-solid fa-layer-group me-2'></i>" . __('Créer des tickets multiples', 'ticketmultiple') . "</h3>";
 
 // Marque des champs obligatoires : celle des formulaires natifs de GLPI (asterisque rouge).
 $required = "<span class='required'>*</span>";
@@ -216,7 +221,7 @@ echo "<div class='col-12 mb-3'>";
 echo "<label class='form-check form-switch mb-0'>";
 echo "<input type='checkbox' class='form-check-input' id='ticketmultiple_add_task' name='add_task' value='1'"
    . ($add_task ? " checked" : "") . ">";
-echo "<span class='form-check-label fw-bold'>" . __('Ajouter une tache a chaque ticket', 'ticketmultiple') . "</span>";
+echo "<span class='form-check-label fw-bold'>" . __('Ajouter une tâche à chaque ticket', 'ticketmultiple') . "</span>";
 echo "</label>";
 echo "</div>";
 
@@ -225,7 +230,7 @@ echo "<div class='row'>";
 
 // Contenu tache (editeur enrichi)
 echo "<div class='col-md-8 mb-3'>";
-echo "<label class='form-label'>" . __('Description de la tache', 'ticketmultiple') . $required . "</label>";
+echo "<label class='form-label'>" . __('Description de la tâche', 'ticketmultiple') . $required . "</label>";
 Html::textarea([
    'name'              => 'task_content',
    'value'            => $_POST['task_content'] ?? '',
@@ -257,7 +262,7 @@ echo "<hr>";
 
 // Entites (multiple)
 echo "<div class='col-12 mb-3'>";
-echo "<label class='form-label'>" . __('Entites cibles (un ticket sera cree par entite)', 'ticketmultiple') . $required . "</label>";
+echo "<label class='form-label'>" . __('Entités cibles (un ticket sera créé par entité)', 'ticketmultiple') . $required . "</label>";
 // Liste native de GLPI à choix multiples (boutons « Tout » / « Aucun ») : entités actives de la session, nom complet
 $entity_options = [];
 $active_entities = $_SESSION['glpiactiveentities'] ?? [];
@@ -285,7 +290,7 @@ echo "</div>";
 echo "</div>"; // row
 
 echo "<div class='text-center mt-2'>";
-echo Html::submit(__('Creer les tickets', 'ticketmultiple'),
+echo Html::submit(__('Créer les tickets', 'ticketmultiple'),
    ['name' => 'create_tickets', 'class' => 'btn btn-primary', 'icon' => 'fa-solid fa-layer-group']);
 echo "</div>";
 
