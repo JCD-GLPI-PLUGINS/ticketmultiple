@@ -11,7 +11,7 @@ include('../../../inc/includes.php');
 Session::checkLoginUser();
 
 if (!PluginTicketmultipleTicketmultiple::canUserAccess()) {
-   Html::displayRightError();
+   throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 
 // URL explicite de la page : NE PAS utiliser $_SERVER['PHP_SELF'].
@@ -50,7 +50,7 @@ if (isset($_POST['create_tickets'])) {
 
    if (!Session::haveRight('plugin_ticketmultiple_use', CREATE)
        && PluginTicketmultipleConfig::getConfig()['access_mode'] == PluginTicketmultipleConfig::MODE_PROFILE) {
-      Html::displayRightError();
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
 
    $name      = trim((string)($_POST['name'] ?? ''));
