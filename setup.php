@@ -61,7 +61,7 @@ function plugin_version_ticketmultiple()
       'version'      => PLUGIN_TICKETMULTIPLE_VERSION,
       'author'       => 'REINERT Joris',
       'license'      => 'GPLv3+',
-      'homepage'     => 'https://lrydark.github.io/ticketmultiple/',
+      'homepage'     => 'https://glpi-jcd.github.io/ticketmultiple/',
       'requirements' => [
          'glpi' => [
             'min' => PLUGIN_TICKETMULTIPLE_MIN_GLPI,
