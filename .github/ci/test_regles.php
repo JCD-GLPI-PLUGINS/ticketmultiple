@@ -62,7 +62,7 @@ foreach (["'La categorie", "duree de la tache", "'Selectionnez", "ticket cree'",
 }
 $check('textes : libellés de GLPI pour la liste des tickets créés', str_contains($front, "__('Entity')") && str_contains($front, "__('Title')"));
 $check('setup : lien vers la documentation',
-    str_contains((string) file_get_contents("$plugin/setup.php"), "'homepage'     => 'https://glpi-jcd.github.io/ticketmultiple/'"));
+    str_contains((string) file_get_contents("$plugin/setup.php"), "'homepage'     => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/ticketmultiple/src/branch/GLPI_11/docs/index.md'"));
 
 echo $failures === 0 ? "\nToutes les règles sont respectées.\n" : "\n$failures règle(s) en échec.\n";
 exit($failures === 0 ? 0 : 1);

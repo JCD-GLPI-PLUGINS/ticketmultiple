@@ -62,7 +62,7 @@ function plugin_version_ticketmultiple()
       'version'      => PLUGIN_TICKETMULTIPLE_VERSION,
       'author'       => 'REINERT Joris',
       'license'      => 'GPLv3+',
-      'homepage'     => 'https://glpi-jcd.github.io/ticketmultiple/',
+      'homepage'     => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/ticketmultiple/src/branch/GLPI_11/docs/index.md',
       'requirements' => [
          'glpi' => [
             'min' => PLUGIN_TICKETMULTIPLE_MIN_GLPI,
