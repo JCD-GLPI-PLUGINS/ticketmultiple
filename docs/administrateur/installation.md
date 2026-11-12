@@ -17,7 +17,7 @@ nav_order: 1
 ## Installer
 
 1. Téléchargez l'archive de la version qui correspond à votre GLPI, depuis les
-   [releases du dépôt](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/ticketmultiple/releases).
+   releases du dépôt.
 2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `ticketmultiple`.
 3. **Configuration → Plugins** : **Installer**, puis **Activer** le plugin **TicketMultiple**.
 
