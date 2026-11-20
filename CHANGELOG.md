@@ -1,5 +1,13 @@
 # Journal des changements
 
+## 1.0.1 — 2026-11-20
+
+**Numéro commun avec GLPI 11.** La version pour GLPI 12 porte désormais le même numéro que celle pour GLPI 11 : **1.0.1** (elle s'appelait 1.1.1). Seule l'étiquette dit la série : `ticketmultiple-1.0.1_glpi11` et `ticketmultiple-1.0.1_glpi12`.
+
+Depuis la 1.1.1 : liens vers la documentation sur le Forgejo de JCD.
+
+Aucun changement de base. Mise à jour : remplacer le dossier du plugin, puis « Mettre à jour » dans Configuration → Plugins (GLPI le propose, le numéro ayant changé), puis « Activer ».
+
 ## 1.1.1 — 2026-11-05
 
 ### Republication du 08/11/2026 (même numéro de version)
