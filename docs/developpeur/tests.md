@@ -40,4 +40,4 @@ une entité active réduite à MAIRIEEXEMPLE et un envoi forcé sur CABINETDEMO,
 
 1. Monter `PLUGIN_TICKETMULTIPLE_VERSION` dans `setup.php` et écrire la section du `CHANGELOG.md`.
 2. Si la base change : compléter `plugin_ticketmultiple_install()` sans recréer les tables.
-3. Pousser, attendre la CI verte, créer la release (`ticketmultiple-x.y.z_glpi11` ou `_glpi12`).
+3. Pousser, attendre la CI verte, créer la release (`ticketmultiple-x.y.z_glpi11` et `_glpi12`, même numéro sur les deux branches).

@@ -23,7 +23,7 @@ Tickets multiples (*ticketmultiple*) est un plugin pour GLPI qui crée **en une 
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | `GLPI_12` | 1.1.1 | `ticketmultiple-1.1.1_glpi12` |
+| 12.0.x | `GLPI_12` | 1.0.1 | `ticketmultiple-1.0.1_glpi12` |
 | 11.0 à 11.2 | `GLPI_11` | 1.0.1 | `ticketmultiple-1.0.1_glpi11` |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
