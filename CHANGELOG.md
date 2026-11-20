@@ -2,6 +2,8 @@
 
 ## 1.0.1 — 2026-11-20
 
+Licence (20/11/2026) : GNU GPL v3 ou ultérieure, la même pour tous les plugins ; texte complet dans `LICENSE`.
+
 **Numéro commun avec GLPI 11.** La version pour GLPI 12 porte désormais le même numéro que celle pour GLPI 11 : **1.0.1** (elle s'appelait 1.1.1). Seule l'étiquette dit la série : `ticketmultiple-1.0.1_glpi11` et `ticketmultiple-1.0.1_glpi12`.
 
 Depuis la 1.1.1 : liens vers la documentation sur le Forgejo de JCD.
