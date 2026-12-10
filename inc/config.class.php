@@ -102,45 +102,15 @@ class PluginTicketmultipleConfig extends CommonDBTM
       $recursive     = (int)($cfg['recursive_users'] ?? 0);
       $allowed_users = self::getAllowedUserIds();
 
-      echo "<form method='post' action='" . PLUGIN_TICKETMULTIPLE_WEBDIR . "/front/config.form.php'>";
-
-      echo "<div class='card' style='max-width:760px;margin:auto;'>";
-      echo "<div class='card-body'>";
-      echo "<h3 class='mb-3'>" . __('Configuration des tickets multiples', 'ticketmultiple') . "</h3>";
-
-      // Mode d'acces
-      echo "<div class='mb-3'>";
-      echo "<label class='form-label'>" . __("Mode d'accès", 'ticketmultiple') . "</label>";
-      Dropdown::showFromArray('access_mode', [
-         self::MODE_PROFILE => __('Tous les utilisateurs des profils autorisés', 'ticketmultiple'),
-         self::MODE_USERS   => __('Uniquement les utilisateurs choisis', 'ticketmultiple'),
-      ], ['value' => $access_mode, 'width' => '100%']);
-      echo "</div>";
-
-      // Liste des utilisateurs autorises (mode MODE_USERS)
-      echo "<div class='mb-3'>";
-      echo "<label class='form-label'>" . __('Utilisateurs autorisés (mode "utilisateurs choisis")', 'ticketmultiple') . "</label>";
-      User::dropdown([
-         'name'     => 'allowed_users[]',
-         'multiple' => true,
-         'value'    => $allowed_users,
-         'width'    => '100%',
-         'right'    => 'all',
+      \Glpi\Application\View\TemplateRenderer::getInstance()->display('@ticketmultiple/config.html.twig', [
+         'action' => PLUGIN_TICKETMULTIPLE_WEBDIR . '/front/config.form.php',
+         'access_mode' => $access_mode,
+         'access_modes' => [
+            self::MODE_PROFILE => __('Tous les utilisateurs des profils autorisés', 'ticketmultiple'),
+            self::MODE_USERS => __('Uniquement les utilisateurs choisis', 'ticketmultiple'),
+         ],
+         'recursive' => $recursive,
+         'allowed_users' => $allowed_users,
       ]);
-      echo "</div>";
-
-      // Recuperation du demandeur : recursif ou non
-      echo "<div class='mb-3'>";
-      echo "<label class='form-label'>" . __('Choix du demandeur : utilisateurs des entités parentes (récursif)', 'ticketmultiple') . "</label>";
-      Dropdown::showYesNo('recursive_users', $recursive);
-      echo "<div class='form-text'>" . __("Non = uniquement les utilisateurs habilités directement sur l'entité. Oui = inclut aussi les habilitations récursives des entités parentes.", 'ticketmultiple') . "</div>";
-      echo "</div>";
-
-      echo "<div class='text-center'>";
-      echo Html::submit(_sx('button', 'Save'), ['name' => 'update', 'class' => 'btn btn-primary']);
-      echo "</div>";
-
-      echo "</div></div>";
-      Html::closeForm();
    }
 }

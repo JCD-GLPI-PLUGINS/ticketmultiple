@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 1.0.2 — 2026-12-10
+
+Les réglages des droits pour les tickets multiples sont présentés dans une carte, avec les champs et le bouton de sauvegarde natifs de GLPI.
+
+Copier le dossier de la version prévue pour votre GLPI, puis choisir « Mettre à jour » et « Activer » dans **Configuration → Plugins**.
+
 ## 1.0.1 — 2026-11-20
 
 Licence (20/11/2026) : GNU GPL v3 ou ultérieure, la même pour tous les plugins ; texte complet dans `LICENSE`.
