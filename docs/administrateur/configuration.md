@@ -9,6 +9,8 @@ nav_order: 2
 **Configuration → Plugins → TicketMultiple** (lien *Configurer*). Il faut le droit *Configuration : mettre à jour*
 de GLPI.
 
+La carte **Configuration des tickets multiples** regroupe le mode d’accès, les utilisateurs autorisés et l’option liée aux sous-entités. Cliquez sur **Sauvegarder** en bas à droite.
+
 ![La configuration du plugin](../images/config.png)
 
 ## Qui a accès : le mode d'accès
