@@ -28,7 +28,7 @@ Copier les fichiers suffit : pas de « Mettre à jour » à lancer.
 - **Textes accentués** : formulaire, messages d'erreur, résultat, configuration ; colonnes *Entité* et *Titre* de
   la liste des tickets créés traduites par GLPI.
 - Le lien du plugin (Configuration → Plugins) mène à sa documentation (il était vide).
-- **Documentation** : https://glpi-jcd.github.io/ticketmultiple/ (guides utilisateur, administrateur et développeur).
+- **Documentation** : https://jcd-glpi-plugins.github.io/ticketmultiple/ (guides utilisateur, administrateur et développeur).
 - CI : les règles ci-dessus sont vérifiées sur un vrai GLPI (`.github/ci/test_regles.php`).
 
 **Après la mise à jour : cliquer « Mettre à jour » dans Configuration → Plugins.** Aucune migration de base.
