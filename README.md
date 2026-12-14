@@ -1,8 +1,8 @@
 # Tickets multiples
 
-[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](docs/index.md) ![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
+[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](https://jcd-glpi-plugins.github.io/ticketmultiple/) ![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
 
-> 📖 **Documentation complète : [lire la documentation](docs/index.md)**
+> 📖 **Documentation complète : [lire la documentation](https://jcd-glpi-plugins.github.io/ticketmultiple/)**
 >
 > Guide utilisateur pas à pas, guide administrateur et documentation développeur, avec des captures.
 
@@ -38,13 +38,13 @@ Prenez la version qui correspond à votre GLPI : une version prévue pour une s�
 2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `ticketmultiple`.
 3. Dans GLPI, ouvrez **Configuration > Plugins**, cliquez sur **Installer**, puis sur **Activer**.
 
-Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](docs/administrateur/index.md).
+Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](https://jcd-glpi-plugins.github.io/ticketmultiple/administrateur/).
 
 ## Documentation
 
-- [Guide utilisateur](docs/utilisateur/index.md) : remplir le formulaire, ce que contient chaque ticket créé
-- [Guide administrateur](docs/administrateur/index.md) : installation, accès, choix du demandeur, dépannage
-- [Documentation développeur](docs/developpeur/index.md) : architecture, données, tests
+- [Guide utilisateur](https://jcd-glpi-plugins.github.io/ticketmultiple/utilisateur/) : remplir le formulaire, ce que contient chaque ticket créé
+- [Guide administrateur](https://jcd-glpi-plugins.github.io/ticketmultiple/administrateur/) : installation, accès, choix du demandeur, dépannage
+- [Documentation développeur](https://jcd-glpi-plugins.github.io/ticketmultiple/developpeur/) : architecture, données, tests
 - [Journal des modifications](CHANGELOG.md)
 
 ## Licence
